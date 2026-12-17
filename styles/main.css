@@ -1,0 +1,584 @@
+/* 基础样式：加载本地等宽字体，统一盒模型和选区颜色。 */
+@font-face {
+  font-family: Cascadia;
+  src: url(../assets/CascadiaCode.ttf);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  padding: 0 2.3vw;
+  display: grid;
+  grid-template-rows: 5.3rem minmax(0, 1fr) 5rem;
+  background: var(--bg);
+  color: var(--text);
+  font: clamp(13px, 1.32vw, 18px)/1.55 Cascadia, monospace;
+  font-variant-ligatures: none;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+header,
+footer,
+button,
+form {
+  display: flex;
+  align-items: center;
+}
+
+/* 顶部状态栏：多语言问候和本地时间信息。 */
+header {
+  gap: 1ch;
+  padding-bottom: .55em;
+  color: var(--title);
+}
+
+#greeting {
+  position: relative;
+  white-space: nowrap;
+  font-size: 1.42em;
+}
+
+/* 遮罩跟随文字实际宽度，避免拆开阿拉伯语连写等组合字形。 */
+#greeting::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+#greeting.cover::after,
+#greeting.reveal::after {
+  animation: cover-text 240ms steps(var(--cells)) both;
+}
+
+#greeting.reveal::after {
+  transform-origin: right;
+  animation-name: reveal-text;
+}
+
+@keyframes cover-text {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes reveal-text {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #greeting.cover::after,
+  #greeting.reveal::after {
+    animation-duration: 1ms;
+  }
+}
+
+#clock,
+aside {
+  font-size: 1em;
+  color: var(--muted);
+}
+
+#clock {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+  text-align: right;
+}
+
+#zone,
+time {
+  color: var(--path);
+}
+
+#zodiac {
+  color: var(--service);
+}
+
+/* 整秒时短暂盖住新数字，再分三步从左向右露出。 */
+time {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  time .tick {
+    position: relative;
+  }
+
+  time .tick::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    transform-origin: right;
+    animation: reveal-text 120ms steps(3) 70ms both;
+  }
+}
+
+/* 主布局：文件树与终端按 1:3 分配可用宽度。 */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 1.2vw;
+  min-height: 0;
+  grid-template-rows: 100%;
+}
+
+/* 双线边框与标题：用标题背景遮住部分上边框。 */
+section,
+dialog {
+  position: relative;
+  border: 4px double var(--border);
+  background: var(--bg);
+  color: inherit;
+  padding: 1.65em 1.45em 1em;
+}
+
+section:first-child {
+  padding-inline: .65em;
+}
+
+h2,
+aside {
+  position: absolute;
+  top: -2px;
+  transform: translateY(-50%);
+  background: var(--bg);
+  padding: 0 1ch;
+  left: 1em;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.05em;
+  color: var(--title);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* 面板标题与正文左对齐，抵消标题自身的左内边距。 */
+section > h2 {
+  left: auto;
+  margin-left: -1ch;
+}
+
+/* 文件树首行从按钮的内边距开始，按标题字号换算偏移量。 */
+section:first-child > h2 {
+  margin-left: calc(.6ch / 1.05 - 1ch);
+}
+
+aside {
+  left: auto;
+  right: 1.2em;
+  color: var(--device);
+}
+
+/* 文件树与终端独立滚动，避免长内容撑开页面。 */
+nav,
+#screen {
+  height: 100%;
+  line-height: 1.6;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--title) var(--track);
+}
+
+/* 支持自定义滚动条的浏览器使用方角滑块，横向和纵向样式一致。 */
+@supports selector(::-webkit-scrollbar) {
+  :is(nav, #screen) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  :is(nav, #screen)::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  :is(nav, #screen)::-webkit-scrollbar-track {
+    background: var(--track);
+  }
+
+  /* 透明间隙露出轨道，斜线和边框随主题及拖动状态一起变色。 */
+  :is(nav, #screen)::-webkit-scrollbar-thumb {
+    color: var(--title);
+    background: repeating-linear-gradient(
+      135deg,
+      transparent 0 2px,
+      currentColor 2px 4px,
+      transparent 4px 5px
+    );
+    border: 2px solid currentColor;
+    border-radius: 0;
+  }
+
+  :is(nav, #screen)::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+  }
+
+  :is(nav, #screen)::-webkit-scrollbar-thumb:active {
+    color: var(--path);
+  }
+
+  :is(nav, #screen)::-webkit-scrollbar-corner {
+    background: var(--bg);
+  }
+}
+
+/* 通用控件：继承终端字体，统一悬停、焦点和选中状态。 */
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button {
+  cursor: pointer;
+  gap: .7ch;
+}
+
+button:hover,
+button:focus-visible,
+nav button.active {
+  background: var(--selected);
+  color: var(--on-selected);
+}
+
+/* 文件树：保留分支字符间的空格，使各层目录对齐。 */
+nav button {
+  width: max-content;
+  min-width: 100%;
+  padding: 0 .6ch;
+  white-space: pre;
+  gap: 0;
+}
+
+.branch {
+  color: var(--muted);
+}
+
+/* 子项贴住可见区域底边，随区域高度变化匀速上下滑动。 */
+.subtree {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 0fr);
+  align-content: end;
+  overflow: clip;
+}
+
+.subtree > div {
+  align-self: end;
+  height: max-content;
+}
+
+.dir[aria-expanded="true"] + .subtree {
+  grid-template-rows: minmax(0, 1fr);
+  overflow-x: visible;
+}
+
+.arrow {
+  width: 1ch;
+}
+
+.arrow::before {
+  content: "▸";
+}
+
+.dir[aria-expanded="true"] .arrow {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .subtree {
+    transition: grid-template-rows 200ms linear;
+  }
+}
+
+.dir,
+.path {
+  color: var(--path);
+}
+
+.active .branch,
+button:hover .branch {
+  color: inherit;
+}
+
+/* 终端输出：保留空格与换行，长字符串可自动折行。 */
+#screen {
+  cursor: text;
+}
+
+#log {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+.terminal-link {
+  color: var(--path);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.terminal-link:hover {
+  color: var(--title);
+}
+
+/* 系统信息：宽屏并排显示，窄屏将参数移到字符画下方。 */
+.fetch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em 3ch;
+  padding-top: 1em;
+}
+
+.fetch-logo {
+  white-space: pre;
+  text-align: center;
+  font-size: min(.9em, 3.4cqw);
+  line-height: 1.18;
+  color: var(--title);
+}
+
+/* 按字符所在列取单色，分别沿用浅色和深色 Logo 的渐变节点。 */
+.fetch-logo span {
+  --pink-purple: color-mix(in srgb, var(--title), var(--number) clamp(0%, var(--x) * 2, 100%));
+  color: color-mix(in srgb, var(--pink-purple), var(--path) max(0%, var(--x) * 2 - 100%));
+}
+
+:root[data-theme="dark"] .fetch-logo span {
+  --pink: color-mix(in srgb, var(--title), var(--service) clamp(0%, var(--x) / .35, 100%));
+  --ice: color-mix(in srgb, var(--pink), var(--device) clamp(0%, (var(--x) - 35%) / .3, 100%));
+  color: color-mix(in srgb, var(--ice), var(--path) clamp(0%, (var(--x) - 65%) / .35, 100%));
+}
+
+/* 方格符号：将原字符移出可视区域，用等大的方框绘制 ■、☒、☐。 */
+#log .cell {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline: .08em;
+  vertical-align: -.14em;
+  border: .08em solid currentColor;
+  overflow: hidden;
+  text-indent: -3em;
+  white-space: nowrap;
+}
+
+#log .filled {
+  background: currentColor;
+}
+
+/* 两条对角渐变组成叉号，颜色跟随当前文字。 */
+#log .crossed {
+  background:
+    linear-gradient(45deg, transparent 45%, currentColor 46% 54%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, currentColor 46% 54%, transparent 55%);
+}
+
+/* 终端文字：区分系统身份、服务名、辅助信息和错误提示。 */
+b {
+  color: var(--title);
+}
+
+.service {
+  color: var(--service);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error);
+}
+
+/* 命令行：提示符与输入框按基线对齐，空间不足时允许换行。 */
+form {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 1ch;
+}
+
+label {
+  flex: 1;
+  min-width: 5ch;
+  position: relative;
+  overflow: hidden;
+}
+
+input {
+  width: 100%;
+  outline: none;
+  caret-color: var(--cursor);
+}
+
+.command {
+  color: var(--title);
+}
+
+/* 在命令末尾切换文字颜色，参数仍使用正文色。 */
+@supports (background-clip: text) {
+  input.has-command {
+    background: linear-gradient(to right, var(--title) var(--command-end), var(--text) var(--command-end));
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* 方块光标占一个字符宽，由脚本定位，每 500 毫秒切换一次显隐。 */
+i {
+  position: absolute;
+  left: 0;
+  top: .15em;
+  width: 1ch;
+  height: 1.32em;
+  background: var(--cursor);
+  border: 2px solid var(--title);
+  pointer-events: none;
+  animation: blink 1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 底部快捷指令：用伪元素在按钮文字两侧绘制方括号。 */
+footer {
+  justify-content: center;
+  gap: clamp(1em, 5vw, 6em);
+  font-weight: 600;
+  font-size: 1em;
+}
+
+footer button {
+  gap: 1ch;
+  padding: .16em .3ch;
+}
+
+footer button:before,
+footer button:after {
+  color: var(--bracket);
+  content: '[';
+  font-size: 1.23em;
+}
+
+footer button:after {
+  content: ']';
+}
+
+/* 电源菜单：允许标题越过弹窗边框，背景遮罩跟随主题颜色。 */
+dialog {
+  position: fixed;
+  width: min(20em, 90vw);
+  overflow: visible;
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--text) 28%, transparent);
+}
+
+dialog button {
+  width: 100%;
+  padding: .35em 1em;
+}
+
+/* 挂起时隐藏桌面，保留当前终端会话。 */
+.suspended > :is(header, main, footer) {
+  visibility: hidden;
+}
+
+#options button:focus,
+#resume button:focus {
+  outline: none;
+  background: var(--selected);
+  color: var(--on-selected);
+}
+
+/* 窄屏布局：文件树移至终端上方，时间信息分行排列。 */
+@media (max-width: 760px) {
+  body {
+    grid-template-rows: auto minmax(0, 1fr) 4rem;
+    font-size: 14px;
+  }
+
+  main {
+    grid-template-columns: 100%;
+    grid-template-rows: 32% minmax(0, 1fr);
+    gap: 1.8em;
+  }
+
+  section {
+    padding: 1.2em .7em .5em;
+  }
+
+  header {
+    padding-block: .8em 1.35em;
+    display: grid;
+    grid-template-columns: 10ch minmax(0, 1fr);
+  }
+
+  #greeting {
+    justify-self: start;
+    font-size: 1.15em;
+  }
+
+  #clock {
+    gap: 0 1ch;
+  }
+
+  #zone,
+  #date {
+    width: 100%;
+  }
+
+  footer {
+    justify-content: space-between;
+    gap: 0;
+    font-size: clamp(13px, 3.3vw, 18px);
+  }
+
+  footer button {
+    gap: .4ch;
+  }
+}
+
+/* 私密目录的密码框独立于终端输入行。 */
+#unlock form {
+  display: grid;
+  gap: .5em;
+}
+
+#unlock input {
+  display: block;
+  margin-top: .4em;
+  padding: .3em;
+  border: 1px solid var(--title);
+}
+
+#unlock .error {
+  font-size: .85em;
+}
+
+#unlock button {
+  justify-content: center;
+}

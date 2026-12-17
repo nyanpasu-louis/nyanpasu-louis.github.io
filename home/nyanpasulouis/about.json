@@ -1,0 +1,27 @@
+{
+    "chinese_name":"刘与盼",
+    "english_name": "Nyanpasu Louis",
+    "zodiac_sign": "Pisces",
+    "romantic_orientation":"Quoiromantic",
+    "sexual_orientation":"Graysexual-Heterosexual",
+    "school": "BUPT International School",
+    "major": "IoT Engineering",
+    "frequent_ip_locations": [
+        "Beijing CN",
+        "Tianjin CN"
+    ],
+    "available_platforms":[
+        "macos",
+        "Windows",
+        "WSL"
+    ],
+    "email": [
+        "jrlouis6226@foxmail.com",
+        "jrlouis_cn@icloud.com",
+        "jaronlouis6226@gmail.com"
+    ],
+    "links":[
+    "https://nyanpasu-louis.github.io",
+    "https://bonjour.bio/0421bv"
+    ]
+}

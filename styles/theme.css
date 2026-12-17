@@ -1,0 +1,60 @@
+:root {
+  --bg: #FFF6F9;
+  --boot: #FFF6F9;
+  --text: #403848;
+  --muted: #75697D;
+  --bracket: #75697D;
+  --border: #FFC8DD;
+  --divider: #EAD9E3;
+  --selected: #FFC8DD;
+  --on-selected: #403848;
+  --selection: #BDE0FE;
+  --title: #B52D65;
+  --service: #B52D65;
+  --device: #28669C;
+  --path: #28669C;
+  --number: #80539A;
+  --cursor: #B52D65;
+  --progress: #99CEFF;
+  --track: #FFC8DD;
+  --ok: #28669C;
+  --info: #526291;
+  --wait: #B52D65;
+  --warn: #946014;
+  --error: #BE304D;
+  --logo: linear-gradient(90deg, #B52D65, #80539A, #28669C);
+}
+
+/* 开机层始终使用深色变量，桌面主题独立切换。 */
+:root[data-theme="dark"],
+#boot {
+  --bg: #181522;
+  --boot: #100E17;
+  --text: #FFF6F9;
+  --muted: #958DA8;
+  --bracket: #BDE0FE;
+  --border: #393348;
+  --divider: #393348;
+  --selected: #FF70A5;
+  --on-selected: #181522;
+  --selection: #211D2D;
+  --title: #FF70A5;
+  --service: #FFC8DD;
+  --device: #BDE0FE;
+  --path: #99CEFF;
+  --number: #FFC8DD;
+  --cursor: #B52D65;
+  --progress: #99CEFF;
+  --track: #393348;
+  --ok: #99CEFF;
+  --info: #BDE0FE;
+  --wait: #FFC8DD;
+  --warn: #FFE0A3;
+  --error: #FF647C;
+  --logo: var(--decor);
+}
+
+:root {
+  --decor: linear-gradient(90deg, #FF70A5, #FFC8DD 35%, #BDE0FE 65%, #99CEFF);
+}
+

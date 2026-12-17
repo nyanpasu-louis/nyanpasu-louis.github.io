@@ -1,0 +1,54 @@
+/* 串口控制台直接占满视口，不显示桌面面板或滚动条。 */
+.booting > :is(header, main, footer) {
+  visibility: hidden;
+}
+
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+#console {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: .6em 1ch;
+  background: var(--boot);
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(12px, 1.15vw, 18px);
+  line-height: 1.28;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+
+#console:empty::before {
+  content: "";
+  display: inline-block;
+  width: 1ch;
+  height: 1.15em;
+  background: var(--cursor);
+  animation: boot-blink 500ms steps(1) infinite;
+}
+
+@keyframes boot-blink {
+  50% { opacity: 0; }
+}
+
+#console .stamp { color: var(--muted); }
+#console .ok { color: var(--ok); }
+#console .machine { color: var(--device); }
+#console .system { color: var(--title); }
+
+#boot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #console:empty::before { animation: none; }
+}

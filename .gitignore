@@ -1,0 +1,22 @@
+# Private source files and local credentials
+.secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tooling and logs
+node_modules/
+.cache/
+coverage/
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
