@@ -23,7 +23,7 @@ const home = {
       "conica.html": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <title>跳转中</title>\r\n    <script>\r\n        window.location.href = \"https://nyanpasu-louis.github.io/Conica/\";\r\n    </script>\r\n</head>\r\n<body></body>\r\n</html>",
       "cosmic_overanalysis.html": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <title>跳转中</title>\r\n    <script>\r\n        window.location.href = \"https://nyanpasu-louis.github.io/Cosmic-Overanalysis/\";\r\n    </script>\r\n</head>\r\n<body></body>\r\n</html>",
       "scholarium.html": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <title>跳转中</title>\r\n    <script>\r\n        window.location.href = \"https://github.com/nyanpasu-louis/Scholarium\";\r\n    </script>\r\n</head>\r\n<body></body>\r\n</html>",
-      "terraLuna.html": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <title>跳转中</title>\r\n    <script>\r\n        window.location.href = \"https://nyanpasu-louis.github.io/TerraLuna/\";\r\n    </script>\r\n</head>\r\n<body></body>\r\n</html>"
+      "terraluna.html": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <title>跳转中</title>\r\n    <script>\r\n        window.location.href = \"https://nyanpasu-louis.github.io/TerraLuna/\";\r\n    </script>\r\n</head>\r\n<body></body>\r\n</html>"
     }
   }
 };
